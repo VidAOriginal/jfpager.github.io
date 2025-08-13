@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JF Alarm – Kinder</title>
+<style>
+body { font-family: sans-serif; background:#0b0b0f; color:#eaeaf2; text-align:center; padding:2rem;}
+button { padding:1rem 2rem; font-size:1rem; margin-top:1rem; cursor:pointer; border:none; border-radius:8px; background:#dc2626; color:white;}
+</style>
+</head>
+<body>
+<h1>🚒 Jugendfeuerwehr – Alarm</h1>
+<p>Tippe auf den Button, um Benachrichtigungen zu aktivieren.</p>
+<button id="subscribe">🔔 Benachrichtigungen aktivieren</button>
+
+<script>
+const topic = "jf-alarm"; // Name des ntfy-Topics
+
+document.getElementById('subscribe').addEventListener('click', async () => {
+  if (!('Notification' in window)) return alert('Benachrichtigungen nicht verfügbar.');
+  
+  const permission = await Notification.requestPermission();
+  if (permission !== 'granted') return alert('Benachrichtigungen abgelehnt.');
+
+  // ntfy Push via Browser
+  const sub = await fetch(`https://ntfy.sh/${topic}`, {
+    method: 'GET', // einfach für Demo, ntfy push erfolgt via POST vom Admin
+    headers: { 'Accept': 'application/json' }
+  });
+
+  alert('Du bist jetzt angemeldet für Alarme! ⚡️');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JF Alarm – Admin</title>
+<style>
+body { font-family: sans-serif; background:#161621; color:#eaeaf2; text-align:center; padding:2rem;}
+textarea { width:80%; height:100px; border-radius:8px; padding:0.5rem; margin-top:1rem; font-size:1rem;}
+button { padding:1rem 2rem; font-size:1rem; margin-top:1rem; cursor:pointer; border:none; border-radius:8px; background:#dc2626; color:white;}
+</style>
+</head>
+<body>
+<h1>🚨 Jugendfeuerwehr – Alarm senden</h1>
+<textarea id="message" placeholder="Hier Nachricht eingeben…"></textarea><br>
+<button id="send">📣 Alarm absenden</button>
+
+<script>
+const topic = "jf-alarm"; // Name des ntfy-Topics
+
+document.getElementById('send').addEventListener('click', async () => {
+  const msg = document.getElementById('message').value.trim();
+  if (!msg) return alert('Bitte Nachricht eingeben.');
+
+  const res = await fetch(`https://ntfy.sh/${topic}`, {
+    method: 'POST',
+    body: msg,
+    headers: { 'Title': 'Übungsalarm', 'Priority': '5' } // Priorität hoch
+  });
+
+  if (res.ok) alert('Alarm gesendet ✅');
+  else alert('Fehler beim Senden ❌');
+});
+</script>
+</body>
+</html>
